@@ -19,6 +19,7 @@ CSS += """
 @media (min-width:520px) and (max-width:999px){.top .lsw{display:flex}}
 .cvline{margin-top:16px;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .cvline a{font-weight:600}
+.meta-below{flex-basis:100%}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(min-width:1180px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}}@media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)!important}}
 .channels{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(max-width:640px){.channels{grid-template-columns:minmax(0,1fr)!important}}
 .rail .btn{white-space:nowrap;font-size:15px;padding:0 12px}
@@ -81,6 +82,10 @@ def page(c):
     jsdata = json.dumps(dict(traj=traj, next=c["traj_next"], copied=c["copied"], fail=c["copy_fail"],
                              open=c["menu_open"], close=c["menu_close"]), ensure_ascii=False)
     cvfr, cven = pre + CV_FR, pre + CV_EN
+    meta_html = "".join(
+        f'<span class="meta-below">{m}</span>' if i == len(c["meta"]) - 1 else f"<span>{m}</span>"
+        for i, m in enumerate(c["meta"])
+    )
     return f"""<!DOCTYPE html>
 <html lang="{c['lang']}">
 <head>
@@ -122,9 +127,9 @@ def page(c):
   <img class="portrait" src="data:image/jpeg;base64,{PHOTO}" width="127" height="133" alt="{c['portrait_alt']}"></div>
  <p class="claim">{c['claim']}</p>
  <p class="lead">{c['lead']}</p>
- <div class="meta">{''.join(f'<span>{m}</span>' for m in c['meta'])}</div>
+ <div class="meta">{meta_html}</div>
  <div class="ctas"><a class="btn pri" href="#{ids['contact']}">{c['cta']}</a><a class="btn sec" href="#{ids['work']}">{c['cta2']}</a></div>
- <p class="cvline"><span>{c['cv_line']}</span><a href="{cvfr}" hreflang="fr" type="application/pdf">{c['cv_fr']}</a><a href="{cven}" hreflang="en" type="application/pdf">{c['cv_en']}</a></p>
+ <p class="cvline"><span>{c['cv_line']}</span><a href="{cvfr}" hreflang="fr" type="application/pdf" download="Harald-Barske-CV-FR.pdf">{c['cv_fr']}</a><a href="{cven}" hreflang="en" type="application/pdf" download="Harald-Barske-CV-EN.pdf">{c['cv_en']}</a></p>
  <div class="traj"><div class="traj-cap"><span>{c['traj_cap'][0]}</span><span>{c['traj_cap'][1]}</span></div>
   <div class="fig" id="fig" aria-hidden="true"><svg id="trajSvg"></svg></div>
   <ol class="steps-list" aria-label="{c['steps_label']}">{steps}</ol></div>
@@ -179,7 +184,7 @@ def page(c):
   <div class="ch rv"><span>{c['c_phone']}</span><strong>+41 79 134 97 19</strong>
    <div class="row"><a class="btn sec" href="tel:+41791349719">{c['b_call']}</a></div></div>
   <div class="ch rv"><span>{c['c_cv']}</span>
-   <div class="row"><a class="btn sec" href="{cvfr}" hreflang="fr" type="application/pdf">{c['b_cvfr']}</a><a class="btn sec" href="{cven}" hreflang="en" type="application/pdf">{c['b_cven']}</a></div></div>
+   <div class="row"><a class="btn sec" href="{cvfr}" hreflang="fr" type="application/pdf" download="Harald-Barske-CV-FR.pdf">{c['b_cvfr']}</a><a class="btn sec" href="{cven}" hreflang="en" type="application/pdf" download="Harald-Barske-CV-EN.pdf">{c['b_cven']}</a></div></div>
   <div class="ch rv"><span>{c['c_net']}</span><a href="https://www.linkedin.com/in/harald-barske-8126623/" rel="noopener">LinkedIn ↗</a><a href="https://github.com/hbarske" rel="noopener">GitHub · hbarske ↗</a></div>
  </div>
 </div></section>
