@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProjetIngIA · Détecter les anomalies bancaires et prioriser la revue humaine · Harald Barske</title>
+  <meta name="description" content="Chez Digitalizers, j’ai cadré les contrôles métier et évalué un prototype qui combine règles bancaires et machine learning sur des transactions synthétiques.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ProjetIngIA · Détecter les anomalies bancaires et prioriser la revue humaine">
+  <meta property="og:description" content="Chez Digitalizers, j’ai cadré les contrôles métier et évalué un prototype qui combine règles bancaires et machine learning sur des transactions synthétiques.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../projetingia.css">
+</head>
+<body class="case-study">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <a class="id" href="../index.html#projetingia-card">Harald Barske</a>
+    <div class="lsw" role="group" aria-label="Langue"><a href="../projetingia/index.html" hreflang="fr" lang="fr" aria-label="Français" aria-current="page">FR</a><a href="../en/projetingia/index.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="../de/projetingia/index.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a></div>
+    <a class="btn pri" href="../index.html#contact">Me contacter</a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="rail" aria-label="Ouvrir le menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <nav class="rail" id="rail" aria-label="Navigation de l’étude de cas">
+    <a class="id" href="../index.html#projetingia-card">Harald Barske<small>Digitalizers · ProjetIngIA</small></a>
+    <div class="lsw" role="group" aria-label="Langue"><a href="../projetingia/index.html" hreflang="fr" lang="fr" aria-label="Français" aria-current="page">FR</a><a href="../en/projetingia/index.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="../de/projetingia/index.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a></div><ol><li><a href="#overview">Vue d’ensemble</a></li><li><a href="#flow">Parcours d’une transaction</a></li><li><a href="#contributions">Mes contributions</a></li><li><a href="#evidence">Cas résiduel</a></li></ol>
+    <a class="btn sec" href="../index.html#realisations">Retour aux réalisations</a>
+  </nav>
+  <main id="contenu" tabindex="-1">
+    <section class="band hero" id="overview" aria-labelledby="case-title">
+      <div class="wrap">
+        <p class="kicker">Digitalizers · ProjetIngIA</p>
+        <h1 id="case-title">Détecter les anomalies bancaires et prioriser la revue humaine</h1>
+        <p class="lead">J’ai formalisé les contrôles métier, fiabilisé les données et comparé trois modèles pour aider les équipes à examiner d’abord les transactions les plus préoccupantes.</p>
+        <div class="ctas"><a class="btn pri" href="#flow">Parcours d’une transaction</a>
+          <a class="btn sec" href="#contributions">Mes contributions</a></div>
+        <div class="stats case-stats"><div class="stat"><b>305 / 305</b><span>Anomalies injectées retrouvées par les règles sur le test déterministe</span></div><div class="stat"><b>386 / 390</b><span>Anomalies injectées retrouvées par les règles et XGBoost sur le test comportemental</span></div><div class="stat"><b>580</b><span>Dossiers orientés vers une revue renforcée sur 3 003 virements du test comportemental</span></div></div>
+        <p class="more">Résultats d’un prototype sur deux campagnes synthétiques de 20 000 transactions chacune. Sur le test comportemental, le dispositif a aussi signalé 194 des 197 changements légitimes. La revue humaine est systématique et le dispositif en priorise une partie pour examen approfondi.</p>
+      </div>
+    </section>
+    <section class="band panel" id="flow" aria-labelledby="flow-title">
+      <div class="wrap">
+        <h2 id="flow-title">Parcours d’une transaction</h2>
+        <ol class="method case-flow"><li class="mstep">
+      <div class="n" aria-hidden="true"><i></i></div>
+      <h3>Préparer les données</h3><p>Relier la transaction aux référentiels et à l’historique disponible avant l’opération.</p>
+      <details><summary>Ma contribution</summary><p>J’ai audité la temporalité CRM et construit des jeux de données séparés dans le temps.</p></details>
+    </li><li class="mstep">
+      <div class="n" aria-hidden="true"><i></i></div>
+      <h3>Appliquer les règles métier</h3><p>Une anomalie établie par un contrôle ou une preuve déclenche une revue renforcée.</p>
+      <details><summary>Ma contribution</summary><p>J’ai formalisé les contrôles et les pièces attendues, dont l’instruction et l’autorisation.</p></details>
+    </li><li class="mstep">
+      <div class="n" aria-hidden="true"><i></i></div>
+      <h3>Calculer la priorité</h3><p>Pour les autres dossiers, le score du modèle aide à fixer l’ordre de la revue.</p>
+      <details><summary>Ma contribution</summary><p>J’ai comparé Random Forest, Isolation Forest et XGBoost sur un test chronologique figé.</p></details>
+    </li><li class="mstep">
+      <div class="n" aria-hidden="true"><i></i></div>
+      <h3>Examiner le dossier</h3><p>L’équipe chargée de la revue rend la décision. Les alertes concordantes sont comptées une seule fois.</p>
+      <details><summary>Ma contribution</summary><p>J’ai mesuré la charge de revue et analysé les cas manqués et les changements légitimes signalés.</p></details>
+    </li></ol>
+      </div>
+    </section>
+    <section class="band" id="contributions" aria-labelledby="contributions-title">
+      <div class="wrap">
+        <h2 id="contributions-title">Mes contributions</h2>
+        <div class="projects"><article class="card">
+          <h3>Analyse métier et pilotage</h3><p>Formaliser le besoin et les contrôles, valider les scénarios et documenter les décisions du prototype.</p>
+          <details><summary>Voir les exemples CV par poste</summary><dl><div><dt>Business Analyst IT</dt><dd>Formalisation des règles métier, des preuves attendues et des critères de revue.</dd></div><div><dt>Consultant Data &amp; IA</dt><dd>Comparaison des budgets de revue et définition des critères d’un pilote.</dd></div><div><dt>Product Owner Data</dt><dd>Traduction des besoins en scénarios testables et critères de validation.</dd></div><div><dt>Chef de projet Data &amp; IA</dt><dd>Structuration du prototype en jalons, du diagnostic à la livraison expérimentale.</dd></div></dl></details>
+        </article><article class="card">
+          <h3>Données et qualité</h3><p>Fiabiliser la temporalité CRM, vérifier les jointures et reproduire les 40 fichiers CSV du jeu expérimental.</p>
+          <details><summary>Voir les exemples CV par poste</summary><dl><div><dt>Data Analyst</dt><dd>Analyse du rappel, des faux signalements et de la charge par seuil de revue.</dd></div><div><dt>Data Quality Analyst</dt><dd>Diagnostic de 535 incohérences temporelles CRM et validation de la campagne corrigée.</dd></div><div><dt>Data Engineer</dt><dd>Préparation d’une chaîne Python reproductible et de partitions chronologiques.</dd></div><div><dt>Développeur Python</dt><dd>Automatisation de la génération, des contrôles et des sorties de diagnostic.</dd></div></dl></details>
+        </article><article class="card">
+          <h3>Machine learning et CI/CD</h3><p>Comparer trois familles de modèles, figer les seuils et livrer six modèles pour un calcul de scores reproductible en local.</p>
+          <details><summary>Voir les exemples CV par poste</summary><dl><div><dt>Data Scientist</dt><dd>Évaluation des modèles avec analyse des faux négatifs par catégorie.</dd></div><div><dt>ML Engineer</dt><dd>Livraison des modèles avec l’ordre des variables et les seuils validés.</dd></div><div><dt>MLOps</dt><dd>Versionnement des modèles, des dépendances et de leurs rapports de validation.</dd></div><div><dt>DevOps / CI/CD</dt><dd>Matrice GitHub Actions Windows et Ubuntu et contrôle d’intégrité du paquet.</dd></div></dl></details>
+        </article><article class="card">
+          <h3>Tests et risques bancaires</h3><p>Couvrir virements, cartes et titres avec des scénarios synthétiques et documenter les preuves manquantes.</p>
+          <details><summary>Voir les exemples CV par poste</summary><dl><div><dt>Test Analyst</dt><dd>Conception de scénarios de recette avec anomalies et cas légitimes témoins.</dd></div><div><dt>QA Automation Engineer</dt><dd>Automatisation des tests Python de non-régression.</dd></div><div><dt>Analyste risques opérationnels</dt><dd>Analyse des dossiers manqués et de la charge de revue renforcée.</dd></div><div><dt>Analyste contrôle interne</dt><dd>Audit traçable des cas résiduels et des preuves disponibles.</dd></div></dl></details>
+        </article></div>
+        <div class="certs" aria-label="Technologies et infrastructure"><span class="chip">Python</span>
+          <span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span>
+          <span class="chip">GitHub Actions · Windows / Ubuntu</span></div>
+      </div>
+    </section>
+    <section class="band deep" id="evidence" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <p class="kicker">Cas résiduel</p>
+        <h2 id="evidence-title">Deux comptes valides, une preuve manquante</h2>
+        <p class="lead">Un virement synthétique utilise un compte valide déjà utilisé récemment. Le mouvement reste compatible avec un changement légitime. L’historique seul laisse le dossier indéterminé.</p>
+        <p class="lead">Une instruction authentifiée ou une autorisation valable avant l’opération donnerait une référence pour comparer le compte utilisé au compte attendu. J’ai défini les données à collecter pour faire ce rapprochement.</p>
+        <p class="lead">L’audit a documenté quatre cas de ce type. La mesure de l’apport de ces preuves relève d’un futur pilote indépendant.</p>
+        <div class="ctas"><a class="btn pri" href="../index.html#contact">Me contacter</a>
+          <a class="btn sec" href="../index.html#projetingia-card">Retour aux réalisations</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>© Harald Barske · Genève</span><div class="lsw" role="group" aria-label="Langue"><a href="../projetingia/index.html" hreflang="fr" lang="fr" aria-label="Français" aria-current="page">FR</a><a href="../en/projetingia/index.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="../de/projetingia/index.html" hreflang="de" lang="de" aria-label="Deutsch">DE</a></div><a href="#overview">Retour en haut ↑</a></footer>
+  <script id="pd" type="application/json">{"open": "Ouvrir le menu", "close": "Fermer le menu"}</script>
+  <script src="../script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProjetIngIA · Bankanomalien erkennen und die manuelle Prüfung priorisieren · Harald Barske</title>
+  <meta name="description" content="Bei Digitalizers habe ich fachliche Kontrollen definiert und einen Prototyp bewertet, der Bankregeln und maschinelles Lernen auf synthetische Transaktionen anwendet.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ProjetIngIA · Bankanomalien erkennen und die manuelle Prüfung priorisieren">
+  <meta property="og:description" content="Bei Digitalizers habe ich fachliche Kontrollen definiert und einen Prototyp bewertet, der Bankregeln und maschinelles Lernen auf synthetische Transaktionen anwendet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../projetingia.css">
+</head>
+<body class="case-study">
+  <a class="skip" href="#contenu">Zum Inhalt springen</a>
+  <header class="top">
+    <a class="id" href="../index.html#projetingia-card">Harald Barske</a>
+    <div class="lsw" role="group" aria-label="Sprache"><a href="../../projetingia/index.html" hreflang="fr" lang="fr" aria-label="Français">FR</a><a href="../../en/projetingia/index.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="../../de/projetingia/index.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a></div>
+    <a class="btn pri" href="../index.html#kontakt">Kontakt</a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="rail" aria-label="Menü öffnen">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <nav class="rail" id="rail" aria-label="Navigation der Fallstudie">
+    <a class="id" href="../index.html#projetingia-card">Harald Barske<small>Digitalizers · ProjetIngIA</small></a>
+    <div class="lsw" role="group" aria-label="Sprache"><a href="../../projetingia/index.html" hreflang="fr" lang="fr" aria-label="Français">FR</a><a href="../../en/projetingia/index.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="../../de/projetingia/index.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a></div><ol><li><a href="#overview">Überblick</a></li><li><a href="#flow">Ablauf einer Transaktion</a></li><li><a href="#contributions">Meine Beiträge</a></li><li><a href="#evidence">Offener Fall</a></li></ol>
+    <a class="btn sec" href="../index.html#projekte">Zurück zu den Projekten</a>
+  </nav>
+  <main id="contenu" tabindex="-1">
+    <section class="band hero" id="overview" aria-labelledby="case-title">
+      <div class="wrap">
+        <p class="kicker">Digitalizers · ProjetIngIA</p>
+        <h1 id="case-title">Bankanomalien erkennen und die manuelle Prüfung priorisieren</h1>
+        <p class="lead">Ich habe fachliche Kontrollen definiert, die Datenqualität verbessert und drei Modelle verglichen, damit Prüfteams auffällige Vorgänge zuerst untersuchen können.</p>
+        <div class="ctas"><a class="btn pri" href="#flow">Ablauf einer Transaktion</a>
+          <a class="btn sec" href="#contributions">Meine Beiträge</a></div>
+        <div class="stats case-stats"><div class="stat"><b>305 / 305</b><span>Injizierte Anomalien, die Regeln im deterministischen Test erkannten</span></div><div class="stat"><b>386 / 390</b><span>Injizierte Anomalien, die Regeln und XGBoost im Verhaltenstest erkannten</span></div><div class="stat"><b>580</b><span>Fälle für eine vertiefte Prüfung bei 3.003 Überweisungen im Verhaltenstest</span></div></div>
+        <p class="more">Prototyp-Ergebnisse aus zwei synthetischen Kampagnen mit je 20.000 Transaktionen. Im Verhaltenstest wurden auch 194 von 197 legitimen Änderungen markiert. Alle Fälle werden manuell geprüft. Das System priorisiert Fälle für die vertiefte Prüfung.</p>
+      </div>
+    </section>
+    <section class="band panel" id="flow" aria-labelledby="flow-title">
+      <div class="wrap">
+        <h2 id="flow-title">Ablauf einer Transaktion</h2>
+        <ol class="method case-flow"><li class="mstep">
+      <div class="n" aria-hidden="true"><i></i></div>
+      <h3>Daten aufbereiten</h3><p>Die Transaktion mit den vor der Ausführung verfügbaren Referenz- und Verlaufsdaten verknüpfen.</p>
+      <details><summary>Mein Beitrag</summary><p>Ich habe die zeitliche Konsistenz der CRM-Daten geprüft und die Datensätze chronologisch getrennt.</p></details>
+    </li><li class="mstep">
+      <div class="n" aria-hidden="true"><i></i></div>
+      <h3>Fachregeln anwenden</h3><p>Eine durch Kontrollen oder Nachweise belegte Anomalie löst eine vertiefte Prüfung aus.</p>
+      <details><summary>Mein Beitrag</summary><p>Ich habe die Kontrollen sowie die erforderlichen Aufträge und Genehmigungen spezifiziert.</p></details>
+    </li><li class="mstep">
+      <div class="n" aria-hidden="true"><i></i></div>
+      <h3>Priorität berechnen</h3><p>Bei den übrigen Fällen hilft die Modellbewertung, die Reihenfolge festzulegen.</p>
+      <details><summary>Mein Beitrag</summary><p>Ich habe Random Forest, Isolation Forest und XGBoost auf einem eingefrorenen chronologischen Testdatensatz verglichen.</p></details>
+    </li><li class="mstep">
+      <div class="n" aria-hidden="true"><i></i></div>
+      <h3>Fall prüfen</h3><p>Das Prüfteam entscheidet. Übereinstimmende Meldungen werden einmal gezählt.</p>
+      <details><summary>Mein Beitrag</summary><p>Ich habe den Prüfaufwand gemessen und übersehene Fälle sowie markierte legitime Änderungen analysiert.</p></details>
+    </li></ol>
+      </div>
+    </section>
+    <section class="band" id="contributions" aria-labelledby="contributions-title">
+      <div class="wrap">
+        <h2 id="contributions-title">Meine Beiträge</h2>
+        <div class="projects"><article class="card">
+          <h3>Fachanalyse und Projektsteuerung</h3><p>Anforderungen und Kontrollen definieren, Szenarien validieren und Entscheidungen dokumentieren.</p>
+          <details><summary>Lebenslaufbeispiele nach Rolle</summary><dl><div><dt>IT Business Analyst</dt><dd>Fachregeln, erforderliche Nachweise und Prüfkriterien spezifiziert.</dd></div><div><dt>Data &amp; AI Consultant</dt><dd>Prüfkapazitäten verglichen und Pilotkriterien definiert.</dd></div><div><dt>Data Product Owner</dt><dd>Anforderungen in testbare Szenarien und Abnahmekriterien übersetzt.</dd></div><div><dt>Data &amp; AI Projektleitung</dt><dd>Meilensteine von der Diagnose bis zur experimentellen Bereitstellung definiert.</dd></div></dl></details>
+        </article><article class="card">
+          <h3>Daten und Qualität</h3><p>Zeitliche CRM-Konsistenz verbessern, Verknüpfungen prüfen und alle 40 CSV-Dateien reproduzieren.</p>
+          <details><summary>Lebenslaufbeispiele nach Rolle</summary><dl><div><dt>Data Analyst</dt><dd>Erkennungsrate, Fehlalarme und Prüfaufwand je Schwellenwert analysiert.</dd></div><div><dt>Data Quality Analyst</dt><dd>535 zeitliche CRM-Abweichungen untersucht und korrigierte Kampagne validiert.</dd></div><div><dt>Data Engineer</dt><dd>Reproduzierbare Python-Pipeline und chronologische Datensätze aufgebaut.</dd></div><div><dt>Python-Entwicklung</dt><dd>Datengenerierung, Kontrollen und Diagnosen automatisiert.</dd></div></dl></details>
+        </article><article class="card">
+          <h3>Maschinelles Lernen und CI/CD</h3><p>Drei Modellfamilien vergleichen, Schwellen festschreiben und sechs Modelle für lokale Bewertungen paketieren.</p>
+          <details><summary>Lebenslaufbeispiele nach Rolle</summary><dl><div><dt>Data Scientist</dt><dd>Modelle bewertet und übersehene Anomalien nach Kategorie analysiert.</dd></div><div><dt>ML Engineer</dt><dd>Modelle mit Merkmalsreihenfolge und validierten Schwellen bereitgestellt.</dd></div><div><dt>MLOps</dt><dd>Modelle, Abhängigkeiten und Validierungsberichte versioniert.</dd></div><div><dt>DevOps / CI/CD</dt><dd>GitHub-Actions-Matrix für Windows und Ubuntu sowie Paketprüfung eingerichtet.</dd></div></dl></details>
+        </article><article class="card">
+          <h3>Tests und Bankrisiken</h3><p>Überweisungen, Karten und Wertpapiere mit synthetischen Szenarien abdecken und fehlende Nachweise dokumentieren.</p>
+          <details><summary>Lebenslaufbeispiele nach Rolle</summary><dl><div><dt>Test Analyst</dt><dd>Abnahmeszenarien mit injizierten Anomalien und legitimen Vergleichsfällen erstellt.</dd></div><div><dt>QA Automation Engineer</dt><dd>Python-Regressionstests automatisiert.</dd></div><div><dt>Operational Risk Analyst</dt><dd>Übersehene Fälle und Aufwand der vertieften Prüfung analysiert.</dd></div><div><dt>Interne Kontrolle</dt><dd>Offene Fälle und verfügbare Nachweise nachvollziehbar dokumentiert.</dd></div></dl></details>
+        </article></div>
+        <div class="certs" aria-label="Technologien und Infrastruktur"><span class="chip">Python</span>
+          <span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span>
+          <span class="chip">GitHub Actions · Windows / Ubuntu</span></div>
+      </div>
+    </section>
+    <section class="band deep" id="evidence" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <p class="kicker">Offener Fall</p>
+        <h2 id="evidence-title">Zwei gültige Konten, ein fehlender Nachweis</h2>
+        <p class="lead">Eine synthetische Überweisung verwendet ein gültiges und kürzlich genutztes Konto. Der Vorgang ist mit einer legitimen Änderung vereinbar. Der Verlauf allein klärt den Fall nicht.</p>
+        <p class="lead">Ein authentifizierter Auftrag oder eine vor Ausführung gültige Genehmigung würde zeigen, welches Konto zu erwarten war. Ich habe die Daten für diesen Abgleich definiert.</p>
+        <p class="lead">Das Audit dokumentierte vier solcher Fälle. Ein unabhängiger Pilot kann den Nutzen der zusätzlichen Nachweise messen.</p>
+        <div class="ctas"><a class="btn pri" href="../index.html#kontakt">Kontakt</a>
+          <a class="btn sec" href="../index.html#projetingia-card">Zurück zu den Projekten</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>© Harald Barske · Genève</span><div class="lsw" role="group" aria-label="Sprache"><a href="../../projetingia/index.html" hreflang="fr" lang="fr" aria-label="Français">FR</a><a href="../../en/projetingia/index.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="../../de/projetingia/index.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a></div><a href="#overview">Nach oben ↑</a></footer>
+  <script id="pd" type="application/json">{"open": "Menü öffnen", "close": "Menü schließen"}</script>
+  <script src="../../script.js" defer></script>
+</body>
+</html>

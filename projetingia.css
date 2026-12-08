@@ -1,0 +1,53 @@
+/* Layout for the case study, using WebCVOne's existing component styles and tokens. */
+.case-study .hero h1 {
+  max-width:22ch;
+  font-size:clamp(38px,5.6vw,72px);
+  overflow-wrap:anywhere;
+}
+
+.case-study .hero .lead {
+  margin-top:18px;
+}
+
+.case-study .case-stats {
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+}
+
+.case-study .case-flow {
+  list-style:none;
+  padding:0;
+}
+
+.case-study .case-flow h3 {
+  color:var(--ink);
+}
+
+.case-study .case-flow p {
+  color:var(--mute);
+}
+
+.case-study .case-flow .n i {
+  border-color:var(--acc);
+}
+
+.case-study .case-flow .n::after {
+  background:var(--line);
+}
+
+.case-study .case-flow .mstep:last-child .n::after {
+  background:linear-gradient(90deg,var(--line),transparent);
+}
+
+.case-study .case-flow details p {
+  color:var(--ink);
+}
+
+.case-study footer > a {
+  color:inherit;
+}
+
+@media (max-width:700px) {
+  .case-study .case-stats {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+}

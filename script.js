@@ -61,7 +61,7 @@
   );
   document.querySelectorAll(".rv").forEach((el) => rvObs.observe(el));
 
-  document.getElementById("copyMail").addEventListener("click", async () => {
+  document.getElementById("copyMail")?.addEventListener("click", async () => {
     const msg = document.getElementById("copyMsg");
     try {
       await navigator.clipboard.writeText("harald.barske@mail.ch");
@@ -149,5 +149,5 @@
   };
 
   const ro = new ResizeObserver(draw);
-  ro.observe(fig);
+  if (fig && s) ro.observe(fig);
 })();

@@ -1,0 +1,128 @@
+{
+  "fr": {
+    "home_heading": "Missions et études de cas, du besoin au résultat",
+    "home_lead": "Chaque carte résume le problème, ma contribution et les résultats. Ouvrez la mission ou l’étude de cas pour découvrir les détails.",
+    "title": "Détecter les anomalies bancaires et prioriser la revue humaine",
+    "card": "Chez Digitalizers, j’ai cadré les contrôles métier et évalué un prototype qui combine règles bancaires et machine learning sur des transactions synthétiques.",
+    "intro": "J’ai formalisé les contrôles métier, fiabilisé les données et comparé trois modèles pour aider les équipes à examiner d’abord les transactions les plus préoccupantes.",
+    "open_case": "Voir l’étude de cas",
+    "back": "Retour aux réalisations",
+    "contact": "Me contacter",
+    "top": "Retour en haut",
+    "skip": "Aller au contenu",
+    "language": "Langue",
+    "navigation": "Navigation de l’étude de cas",
+    "menu": ["Ouvrir le menu", "Fermer le menu"],
+    "nav": ["Vue d’ensemble", "Parcours d’une transaction", "Mes contributions", "Cas résiduel"],
+    "stats": ["Anomalies injectées retrouvées par les règles sur le test déterministe", "Anomalies injectées retrouvées par les règles et XGBoost sur le test comportemental", "Dossiers orientés vers une revue renforcée sur 3 003 virements du test comportemental"],
+    "note": "Résultats d’un prototype sur deux campagnes synthétiques de 20 000 transactions chacune. Sur le test comportemental, le dispositif a aussi signalé 194 des 197 changements légitimes. La revue humaine est systématique et le dispositif en priorise une partie pour examen approfondi.",
+    "my_role": "Ma contribution",
+    "cv_examples": "Voir les exemples CV par poste",
+    "tech": "Technologies et infrastructure",
+    "stages": [
+      ["Préparer les données", "Relier la transaction aux référentiels et à l’historique disponible avant l’opération.", "J’ai audité la temporalité CRM et construit des jeux de données séparés dans le temps."],
+      ["Appliquer les règles métier", "Une anomalie établie par un contrôle ou une preuve déclenche une revue renforcée.", "J’ai formalisé les contrôles et les pièces attendues, dont l’instruction et l’autorisation."],
+      ["Calculer la priorité", "Pour les autres dossiers, le score du modèle aide à fixer l’ordre de la revue.", "J’ai comparé Random Forest, Isolation Forest et XGBoost sur un test chronologique figé."],
+      ["Examiner le dossier", "L’équipe chargée de la revue rend la décision. Les alertes concordantes sont comptées une seule fois.", "J’ai mesuré la charge de revue et analysé les cas manqués et les changements légitimes signalés."]
+    ],
+    "families": [
+      ["Analyse métier et pilotage", "Formaliser le besoin et les contrôles, valider les scénarios et documenter les décisions du prototype.", [
+        ["Business Analyst IT", "Formalisation des règles métier, des preuves attendues et des critères de revue."],
+        ["Consultant Data & IA", "Comparaison des budgets de revue et définition des critères d’un pilote."],
+        ["Product Owner Data", "Traduction des besoins en scénarios testables et critères de validation."],
+        ["Chef de projet Data & IA", "Structuration du prototype en jalons, du diagnostic à la livraison expérimentale."]]],
+      ["Données et qualité", "Fiabiliser la temporalité CRM, vérifier les jointures et reproduire les 40 fichiers CSV du jeu expérimental.", [
+        ["Data Analyst", "Analyse du rappel, des faux signalements et de la charge par seuil de revue."],
+        ["Data Quality Analyst", "Diagnostic de 535 incohérences temporelles CRM et validation de la campagne corrigée."],
+        ["Data Engineer", "Préparation d’une chaîne Python reproductible et de partitions chronologiques."],
+        ["Développeur Python", "Automatisation de la génération, des contrôles et des sorties de diagnostic."]]],
+      ["Machine learning et CI/CD", "Comparer trois familles de modèles, figer les seuils et livrer six modèles pour un calcul de scores reproductible en local.", [
+        ["Data Scientist", "Évaluation des modèles avec analyse des faux négatifs par catégorie."],
+        ["ML Engineer", "Livraison des modèles avec l’ordre des variables et les seuils validés."],
+        ["MLOps", "Versionnement des modèles, des dépendances et de leurs rapports de validation."],
+        ["DevOps / CI/CD", "Matrice GitHub Actions Windows et Ubuntu et contrôle d’intégrité du paquet."]]],
+      ["Tests et risques bancaires", "Couvrir virements, cartes et titres avec des scénarios synthétiques et documenter les preuves manquantes.", [
+        ["Test Analyst", "Conception de scénarios de recette avec anomalies et cas légitimes témoins."],
+        ["QA Automation Engineer", "Automatisation des tests Python de non-régression."],
+        ["Analyste risques opérationnels", "Analyse des dossiers manqués et de la charge de revue renforcée."],
+        ["Analyste contrôle interne", "Audit traçable des cas résiduels et des preuves disponibles."]]]
+    ],
+    "proof": ["Deux comptes valides, une preuve manquante", "Un virement synthétique utilise un compte valide déjà utilisé récemment. Le mouvement reste compatible avec un changement légitime. L’historique seul laisse le dossier indéterminé.", "Une instruction authentifiée ou une autorisation valable avant l’opération donnerait une référence pour comparer le compte utilisé au compte attendu. J’ai défini les données à collecter pour faire ce rapprochement.", "L’audit a documenté quatre cas de ce type. La mesure de l’apport de ces preuves relève d’un futur pilote indépendant."]
+  },
+  "en": {
+    "home_heading": "Missions and case studies, from need to result",
+    "home_lead": "Each card summarizes the problem, my contribution and the results. Open the mission or case study for the details.",
+    "title": "Detecting banking anomalies and prioritizing human review",
+    "card": "At Digitalizers, I defined business controls and evaluated a prototype combining banking rules and machine learning on synthetic transactions.",
+    "intro": "I defined business controls, improved data quality and compared three models to help reviewers examine the most concerning transactions first.",
+    "open_case": "View the case study",
+    "back": "Back to projects",
+    "contact": "Contact me",
+    "top": "Back to top",
+    "skip": "Skip to content",
+    "language": "Language",
+    "navigation": "Case study navigation",
+    "menu": ["Open menu", "Close menu"],
+    "nav": ["Overview", "Transaction workflow", "My contributions", "Unresolved case"],
+    "stats": ["Injected anomalies caught by rules on the deterministic test set", "Injected anomalies caught by rules and XGBoost on the behavioral test set", "Cases sent for enhanced review out of 3,003 transfers on the behavioral test set"],
+    "note": "Prototype results from two synthetic campaigns of 20,000 transactions each. On the behavioral test set, the system also flagged 194 of 197 legitimate changes. Every case is reviewed by a person, and the system prioritizes some for closer examination.",
+    "my_role": "My contribution",
+    "cv_examples": "See CV examples by role",
+    "tech": "Technology and infrastructure",
+    "stages": [
+      ["Prepare data", "Link the transaction to reference data and history available before execution.", "I audited CRM timing and built chronologically separated datasets."],
+      ["Apply business rules", "An anomaly established by a control or by evidence triggers enhanced review.", "I specified the controls and the evidence needed, including instructions and approvals."],
+      ["Score for priority", "For other cases, the model score helps set the order of review.", "I compared Random Forest, Isolation Forest and XGBoost on a frozen chronological test set."],
+      ["Review the case", "Reviewers make the decision. Alerts from both paths are counted once.", "I measured review workload and analyzed missed cases and flagged legitimate changes."]
+    ],
+    "families": [
+      ["Business analysis and project delivery", "Define requirements and controls, validate scenarios and document prototype decisions.", [
+        ["IT Business Analyst", "Specified business rules, evidence requirements and review criteria."], ["Data & AI Consultant", "Compared review budgets and defined pilot criteria."], ["Data Product Owner", "Turned requirements into testable scenarios and acceptance criteria."], ["Data & AI Project Manager", "Defined milestones from diagnosis through experimental release."]]],
+      ["Data and quality", "Improve CRM timing, verify joins and reproduce all 40 CSV files in the experimental dataset.", [
+        ["Data Analyst", "Analyzed recall, false alerts and workload by review threshold."], ["Data Quality Analyst", "Diagnosed 535 CRM timing discrepancies and validated the corrected campaign."], ["Data Engineer", "Built a reproducible Python pipeline and chronological splits."], ["Python Developer", "Automated generation, checks and diagnostics."]]],
+      ["Machine learning and CI/CD", "Compare three model families, freeze thresholds and package six models for reproducible local scoring.", [
+        ["Data Scientist", "Evaluated models and analyzed false negatives by category."], ["ML Engineer", "Packaged models with feature order and validated thresholds."], ["MLOps", "Versioned models, dependencies and evaluation reports."], ["DevOps / CI/CD", "Built a Windows and Ubuntu GitHub Actions matrix and checked package integrity."]]],
+      ["Testing and banking risk", "Cover transfers, cards and securities with synthetic scenarios and document missing evidence.", [
+        ["Test Analyst", "Designed acceptance scenarios with injected anomalies and legitimate controls."], ["QA Automation Engineer", "Automated Python regression tests."], ["Operational Risk Analyst", "Analyzed missed cases and enhanced review workload."], ["Internal Controls Analyst", "Produced a traceable audit of unresolved cases and available evidence."]]]
+    ],
+    "proof": ["Two valid accounts, one missing piece of evidence", "A synthetic transfer uses a valid account used recently. The transaction is consistent with a legitimate change. Its history alone leaves the case unresolved.", "An authenticated instruction or an authorization valid before execution would provide a reference for checking which account was expected. I specified the data needed to make that comparison.", "The audit documented four such cases. An independent pilot could measure how much the additional evidence helps."]
+  },
+  "de": {
+    "home_heading": "Projekte und Fallstudien, von der Anforderung zum Ergebnis",
+    "home_lead": "Jede Karte fasst das Problem, meinen Beitrag und die Ergebnisse zusammen. Weitere Einzelheiten finden sich im Projekt oder in der Fallstudie.",
+    "title": "Bankanomalien erkennen und die manuelle Prüfung priorisieren",
+    "card": "Bei Digitalizers habe ich fachliche Kontrollen definiert und einen Prototyp bewertet, der Bankregeln und maschinelles Lernen auf synthetische Transaktionen anwendet.",
+    "intro": "Ich habe fachliche Kontrollen definiert, die Datenqualität verbessert und drei Modelle verglichen, damit Prüfteams auffällige Vorgänge zuerst untersuchen können.",
+    "open_case": "Zur Fallstudie",
+    "back": "Zurück zu den Projekten",
+    "contact": "Kontakt",
+    "top": "Nach oben",
+    "skip": "Zum Inhalt springen",
+    "language": "Sprache",
+    "navigation": "Navigation der Fallstudie",
+    "menu": ["Menü öffnen", "Menü schließen"],
+    "nav": ["Überblick", "Ablauf einer Transaktion", "Meine Beiträge", "Offener Fall"],
+    "stats": ["Injizierte Anomalien, die Regeln im deterministischen Test erkannten", "Injizierte Anomalien, die Regeln und XGBoost im Verhaltenstest erkannten", "Fälle für eine vertiefte Prüfung bei 3.003 Überweisungen im Verhaltenstest"],
+    "note": "Prototyp-Ergebnisse aus zwei synthetischen Kampagnen mit je 20.000 Transaktionen. Im Verhaltenstest wurden auch 194 von 197 legitimen Änderungen markiert. Alle Fälle werden manuell geprüft. Das System priorisiert Fälle für die vertiefte Prüfung.",
+    "my_role": "Mein Beitrag",
+    "cv_examples": "Lebenslaufbeispiele nach Rolle",
+    "tech": "Technologien und Infrastruktur",
+    "stages": [
+      ["Daten aufbereiten", "Die Transaktion mit den vor der Ausführung verfügbaren Referenz- und Verlaufsdaten verknüpfen.", "Ich habe die zeitliche Konsistenz der CRM-Daten geprüft und die Datensätze chronologisch getrennt."],
+      ["Fachregeln anwenden", "Eine durch Kontrollen oder Nachweise belegte Anomalie löst eine vertiefte Prüfung aus.", "Ich habe die Kontrollen sowie die erforderlichen Aufträge und Genehmigungen spezifiziert."],
+      ["Priorität berechnen", "Bei den übrigen Fällen hilft die Modellbewertung, die Reihenfolge festzulegen.", "Ich habe Random Forest, Isolation Forest und XGBoost auf einem eingefrorenen chronologischen Testdatensatz verglichen."],
+      ["Fall prüfen", "Das Prüfteam entscheidet. Übereinstimmende Meldungen werden einmal gezählt.", "Ich habe den Prüfaufwand gemessen und übersehene Fälle sowie markierte legitime Änderungen analysiert."]
+    ],
+    "families": [
+      ["Fachanalyse und Projektsteuerung", "Anforderungen und Kontrollen definieren, Szenarien validieren und Entscheidungen dokumentieren.", [
+        ["IT Business Analyst", "Fachregeln, erforderliche Nachweise und Prüfkriterien spezifiziert."], ["Data & AI Consultant", "Prüfkapazitäten verglichen und Pilotkriterien definiert."], ["Data Product Owner", "Anforderungen in testbare Szenarien und Abnahmekriterien übersetzt."], ["Data & AI Projektleitung", "Meilensteine von der Diagnose bis zur experimentellen Bereitstellung definiert."]]],
+      ["Daten und Qualität", "Zeitliche CRM-Konsistenz verbessern, Verknüpfungen prüfen und alle 40 CSV-Dateien reproduzieren.", [
+        ["Data Analyst", "Erkennungsrate, Fehlalarme und Prüfaufwand je Schwellenwert analysiert."], ["Data Quality Analyst", "535 zeitliche CRM-Abweichungen untersucht und korrigierte Kampagne validiert."], ["Data Engineer", "Reproduzierbare Python-Pipeline und chronologische Datensätze aufgebaut."], ["Python-Entwicklung", "Datengenerierung, Kontrollen und Diagnosen automatisiert."]]],
+      ["Maschinelles Lernen und CI/CD", "Drei Modellfamilien vergleichen, Schwellen festschreiben und sechs Modelle für lokale Bewertungen paketieren.", [
+        ["Data Scientist", "Modelle bewertet und übersehene Anomalien nach Kategorie analysiert."], ["ML Engineer", "Modelle mit Merkmalsreihenfolge und validierten Schwellen bereitgestellt."], ["MLOps", "Modelle, Abhängigkeiten und Validierungsberichte versioniert."], ["DevOps / CI/CD", "GitHub-Actions-Matrix für Windows und Ubuntu sowie Paketprüfung eingerichtet."]]],
+      ["Tests und Bankrisiken", "Überweisungen, Karten und Wertpapiere mit synthetischen Szenarien abdecken und fehlende Nachweise dokumentieren.", [
+        ["Test Analyst", "Abnahmeszenarien mit injizierten Anomalien und legitimen Vergleichsfällen erstellt."], ["QA Automation Engineer", "Python-Regressionstests automatisiert."], ["Operational Risk Analyst", "Übersehene Fälle und Aufwand der vertieften Prüfung analysiert."], ["Interne Kontrolle", "Offene Fälle und verfügbare Nachweise nachvollziehbar dokumentiert."]]]
+    ],
+    "proof": ["Zwei gültige Konten, ein fehlender Nachweis", "Eine synthetische Überweisung verwendet ein gültiges und kürzlich genutztes Konto. Der Vorgang ist mit einer legitimen Änderung vereinbar. Der Verlauf allein klärt den Fall nicht.", "Ein authentifizierter Auftrag oder eine vor Ausführung gültige Genehmigung würde zeigen, welches Konto zu erwarten war. Ich habe die Daten für diesen Abgleich definiert.", "Das Audit dokumentierte vier solcher Fälle. Ein unabhängiger Pilot kann den Nutzen der zusätzlichen Nachweise messen."]
+  }
+}

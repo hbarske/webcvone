@@ -2,6 +2,8 @@
 """Génère dist/index.html (FR), dist/en/index.html, dist/de/index.html depuis content.py."""
 import json, os, re, shutil
 from content import L, CERT_CHIPS
+from pathlib import Path
+from case_study import home_heading, home_lead, project_card, write_case_pages
 
 SITE_URL = ""  # ex. "https://harald-barske.ch" : active canonical + hreflang absolus
 CV_FR = "cv/Harald-Barske-CV-FR.pdf"
@@ -61,7 +63,7 @@ def page(c):
         return (f'<article class="card{big} rv"><p class="tag">{p["tag"]}</p><h3>{p["title"]}</h3>'
                 f'<ul class="res">{res}</ul><div class="tech">{tech}</div>'
                 f'<details><summary>{c["more_label"]}</summary><dl>{dl}</dl></details></article>')
-    cards = "".join(card(p) for p in c["projects"])
+    cards = project_card(c["lang"], pre) + "".join(card(p) for p in c["projects"])
     jobs = "".join(f'<li class="job rv"><div class="when">{w}</div><div><h3>{t}</h3><p class="co">{co}</p><ul>'
                    + "".join(f"<li>{x}</li>" for x in xs) + "</ul></div></li>" for w, t, co, xs in c["jobs"])
     def skill(s):
@@ -142,7 +144,7 @@ def page(c):
 </div></section>
 
 <section class="band" id="{ids['work']}" aria-labelledby="h-work"><div class="wrap">
- <p class="kicker">{c['k_work']}</p><h2 id="h-work">{c['h_work']}</h2><p class="lead">{c['lead_work']}</p>
+ <p class="kicker">{c['k_work']}</p><h2 id="h-work">{home_heading(c['lang'])}</h2><p class="lead">{home_lead(c['lang'])}</p>
  <div class="projects">{cards}</div>
  <p class="more">{c['more']}</p>
 </div></section>
@@ -245,3 +247,7 @@ if __name__ == "__main__":
     os.makedirs("dist/cv", exist_ok=True)
     for f in (CV_FR, CV_EN):  # placer les PDF dans source/cv/ pour qu'ils soient copiés
         if os.path.exists(f): shutil.copy(f, "dist/" + f)
+
+    write_case_pages(Path("dist"))
+    for asset in ("styles.css", "script.js", "projetingia.css"):
+        shutil.copyfile(Path(__file__).resolve().parents[1] / asset, Path("dist") / asset)
